@@ -3,80 +3,71 @@ include "koneksi.php";
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar Akun - My Kisah</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <title>Daftar - My Kisah</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="tooplate-winter-gallery.css?v=<?= time(); ?>">
     <style>
-        *, *::before, *::after,
-        a, a *, a:hover, a:hover *, a:focus, a:focus *, a:active, a:active *, a:visited, a:visited *,
-        .logo, .user-dropdown-btn, .user-dropdown-item, .btn {
-            text-decoration: none !important;
+        body {
+            background-color: #ffffff !important;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .register-card {
+            width: 100%;
+            max-width: 400px;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            background: #ffffff;
+        }
+        .form-group { margin-bottom: 1rem; }
+        .submit-btn {
+            background: #5b8eab;
+            color: #ffffff;
+            border: none;
+            padding: 0.75rem;
+            width: 100%;
+            border-radius: 10px;
+            font-weight: 500;
         }
     </style>
 </head>
 <body>
-    <section class="hero" id="home">
-
-        <!-- KIRI : BACKGROUND -->
-        <div class="hero-left">
-            <div class="hero-bg"></div>
-            <div class="hero-bg"></div>
-            <div class="hero-bg"></div>
-
-            <div class="hero-content">
-                <h1>Birth Day Gift for<br> Naura and Clara</h1>
-                <p>Made by Robi</p>
+    <div class="register-card">
+        <h2 class="text-center mb-4">Daftar Akun</h2>
+        <form action="proses_karakter.php" method="POST">
+            <div class="form-group">
+                <label>Username :</label>
+                <input type="text" name="username" class="form-control" required>
             </div>
-        </div>
+            <div class="form-group">
+                <label>Password :</label>
+                <input type="password" name="password" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label>Konfirmasi Password :</label>
+                <input type="password" name="password_konfirmasi" class="form-control" required>
+            </div>
+            <button type="submit" name="register" class="submit-btn mt-3">Daftar</button>
+        </form>
 
-        <!-- KANAN : PANEL FORM -->
-        <div class="hero-right center">
-            <div class="contact-section">
-                <div class="card">
-                    <div class="card-header">
-                        <h1>Daftar Akun</h1>
-                        <form class="contact-form" action="proses_karakter.php" method="POST">
-                            <div class="form-group">
-                                <label>Username :</label>
-                                <input type="text" name="username" class="form-control" required>
-                            </div>
+        <div class="mt-3 text-center small">
+            <p>Sudah punya akun? <a href="login.php">Login sekarang!</a></p>
+        </div>
         
-                            <div class="form-group">
-                                <label>Password :</label>
-                                <input type="password" name="password"  class="form-control" required>
-                            </div>
-
-                            <div class="form-group">
-                                <label>Konfirmasi Password :</label>
-                                <input type="password" name="password_konfirmasi"  class="form-control" required>
-                            </div>
-                            <button type="submit" name="register" class="submit-btn">Daftar</button>
-                        </form>  
-                        
-                        <div class="mt-3 text-center"><br>
-                            <h6>Sudah punya akun? <a href="login.php">Login sekarang!</a></h6>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <?php if(isset($_GET['error'])): ?>
-                            <div class="alert alert-danger">
-                                <h4><?= htmlspecialchars($_GET['error']); ?></h4>
-                            </div>
-                        <?php endif; ?>
-                    </div>
-                </div>
+        <?php if(isset($_GET['error'])): ?>
+            <div class="alert alert-danger mt-3 text-center small">
+                <?= htmlspecialchars($_GET['error']); ?>
             </div>
-        </div>
+        <?php endif; ?>
+    </div>
 
-    </section>
-
-
-<script src="tooplate-winter-scripts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -350,7 +350,7 @@ $username = $_SESSION['username'];
 
     <!-- Footer -->
     <footer>
-        <p>© 2026 My Mine • Designed by <a rel="nofollow" href="https://www.instagram.com/robi_ramadan24/" target="_blank">Robi</a></p>
+        <p style="color:white">© 2026 My Mine • Designed by <a style="color:white" rel="nofollow" href="https://www.instagram.com/robi_ramadan24/" target="_blank">Robi</a></p>
     </footer>
 
     <!-- Scripts -->

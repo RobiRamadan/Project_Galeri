@@ -90,7 +90,7 @@ $username = $_SESSION['username'];
 
     <!-- Main Content Area -->
     <main class="page-wrapper">
-        <div class="container mb-3">
+        <div class="container">
             <?php if(isset($_GET['status']) && $_GET['status'] === 'akun_updated'): ?>
                 <div class="alert alert-success alert-dismissible fade show shadow-sm text-center" role="alert">
                     <i class="bi bi-check-circle-fill me-2"></i> Username / Password berhasil diperbarui!
@@ -264,7 +264,7 @@ $username = $_SESSION['username'];
 
     <!-- Footer -->
     <footer>
-        <p>© 2026 My Mine • Designed by <a rel="nofollow" href="https://www.instagram.com/robi_ramadan24/" target="_blank">Robi</a></p>
+        <p style="color:white">© 2026 My Mine • Designed by <a style="color:white" rel="nofollow" href="https://www.instagram.com/robi_ramadan24/" target="_blank">Robi</a></p>
     </footer>
 
     <!-- Scripts -->
