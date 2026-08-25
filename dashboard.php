@@ -126,7 +126,8 @@ $username = $_SESSION['username'];
                                     <th class="ps-4 py-3" style="width: 5%;">No</th>
                                     <th class="py-3" style="width: 15%;">Foto</th>
                                     <th class="py-3" style="width: 25%;">Nama Karakter / Judul</th>
-                                    <th class="py-3" style="width: 35%;">Komentar / Cerita</th>
+                                    <th class="py-3" style="width: 25%;">Komentar / Cerita</th>
+                                    <th class="py-3" style="width: 10%;">Favorit</th>
                                     <th class="pe-4 py-3 text-end" style="width: 20%;">Aksi</th>
                                 </tr>
                             </thead>
@@ -151,6 +152,15 @@ $username = $_SESSION['username'];
                                             </td>                          
                                             <td>
                                                 <span class="text-muted small"><?= nl2br(htmlspecialchars($row['komentar'])); ?></span>
+                                            </td>
+                                            <td>
+                                                <form action="proses_karakter.php" method="POST">
+                                                    <input type="hidden" name="id" value="<?= $row['id']; ?>">
+                                                    <input type="hidden" name="redirect_to" value="dashboard.php">
+                                                    <button type="submit" name="toggleFavorite" class="btn btn-sm border-0" style="background: transparent;">
+                                                        <i class="bi bi-star<?= $row['is_favorite'] ? '-fill text-warning' : '' ?>" style="font-size: 1.2rem;"></i>
+                                                    </button>
+                                                </form>
                                             </td>
                                             <td class="pe-4 text-end">
                                                 <div class="btn-group" role="group">

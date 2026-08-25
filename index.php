@@ -118,7 +118,7 @@ $username = $_SESSION['username'];
         <section class="gallery-container center mt-2" id="gallery">
             <div class="gallery-grid" id="galleryGrid">
                 <?php
-                $sql = "SELECT * FROM karakter WHERE id_user='$id_user' ORDER BY id DESC";
+                $sql = "SELECT * FROM karakter WHERE id_user='$id_user' ORDER BY is_favorite DESC, id DESC";
                 $result = $con->query($sql);
 
                 if ($result && $result->num_rows > 0) {

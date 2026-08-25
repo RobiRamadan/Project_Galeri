@@ -79,6 +79,24 @@ if(isset($_POST['editList'])) {
     }
 }
 
+// ===== TOGGLE FAVORITE =====
+if(isset($_POST['toggleFavorite'])) {
+    $id = mysqli_real_escape_string($con, $_POST['id']);
+    $id_user = $_SESSION['id_user'];
+    $redirect = isset($_POST['redirect_to']) ? $_POST['redirect_to'] : 'dashboard.php';
+
+    // Toggle status
+    $query = "UPDATE karakter SET is_favorite = NOT is_favorite WHERE id = '$id' AND id_user = '$id_user'";
+    $result = mysqli_query($con, $query);
+
+    if($result){
+        header("Location: " . $redirect);
+        exit();
+    } else {
+        echo "Gagal mengubah status favorit: " . mysqli_error($con);
+    }
+}
+
 // ===== UBAH USERNAME & PASSWORD AKUN =====
 if(isset($_POST['ubahAkun'])) {
     $id_user = $_SESSION['id_user'];
