@@ -41,13 +41,10 @@ body {
 }
 
 
-
-	
-a, a:link, a:visited, a:hover, a:active, a:focus {
-	text-decoration: none !important;
-	text-decoration-line: none !important;
-	border-bottom: none !important;
+p {
+    font-size: 0.55rem;
 }
+
 
 .logo,
 .logo:hover,
@@ -1281,4 +1278,3 @@ a.user-dropdown-btn:active,
 }
 
 
-

@@ -63,6 +63,11 @@ Free HTML CSS Template
                             <button type="submit" name="login" class="submit-btn">Masuk</button>
                         </form>  
 
+                        <div class="mt-3 text-center">
+                            <br>
+                            <h6>Belum punya akun? <a href="register.php">Daftar sekarang!</a></h6><br>
+                            <h6><a href="https://wa.me/62895385319237?text=Woiii%20Admin,%20aku%20lupo%20password%20akun%20galeri%20cak%20mano?">Lupa password? Hubungi admin</a></h6>
+                        </div>
                     </div>
                     <div class="card-body">
                         <?php if(isset($_GET['error'])): ?>

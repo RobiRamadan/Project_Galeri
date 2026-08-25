@@ -154,10 +154,10 @@ $username = $_SESSION['username'];
                                             </td>
                                             <td class="pe-4 text-end">
                                                 <div class="btn-group" role="group">
-                                                    <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#EditList<?= $row['id']; ?>">
+                                                    <button type="button" class="btn btn-sm btn-outline-primary border-0" data-bs-toggle="modal" data-bs-target="#EditList<?= $row['id']; ?>">
                                                         <i class="bi bi-pencil me-1"></i> Edit
                                                     </button>
-                                                    <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#HapusList<?= $row['id']; ?>">
+                                                    <button type="button" class="btn btn-sm btn-outline-danger border-0" data-bs-toggle="modal" data-bs-target="#HapusList<?= $row['id']; ?>">
                                                         <i class="bi bi-trash me-1"></i> Hapus
                                                     </button>
                                                 </div>

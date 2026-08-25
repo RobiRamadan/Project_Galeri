@@ -151,5 +151,47 @@ if(isset($_POST['login'])){
         exit;
     }
 }
+
+// ===== REGISTER =====
+if(isset($_POST['register'])){
+    $username = trim($_POST['username']);
+    $password = trim($_POST['password']);
+    $password_konfirmasi = trim($_POST['password_konfirmasi']);
+
+    if(empty($username) || empty($password) || empty($password_konfirmasi)){
+        header("Location: register.php?error=Semua kolom wajib diisi");
+        exit;
+    }
+
+    if($password !== $password_konfirmasi){
+        header("Location: register.php?error=Password tidak cocok");
+        exit;
+    }
+
+    $username_clean = mysqli_real_escape_string($con, $username);
+    
+    // Cek apakah username sudah ada
+    $cekUser = mysqli_query($con, "SELECT id_user FROM akun WHERE username = '$username_clean'");
+    if(mysqli_num_rows($cekUser) > 0){
+        header("Location: register.php?error=Username sudah digunakan");
+        exit;
+    }
+
+    $password_hash = password_hash($password, PASSWORD_DEFAULT);
+    $query = mysqli_query($con, "INSERT INTO akun (username, pw) VALUES ('$username_clean', '$password_hash')");
+
+    if($query){
+        // Login otomatis
+        $id_user = mysqli_insert_id($con);
+        $_SESSION['id_user'] = $id_user;
+        $_SESSION['username'] = $username;
+
+        header("Location: index.php");
+        exit;
+    } else {
+        header("Location: register.php?error=Gagal mendaftar");
+        exit;
+    }
+}
 ?>
     
